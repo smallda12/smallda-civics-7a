@@ -1,3 +1,4 @@
+import { enhanceReader } from "./reader.js";
 import { CURRICULUM } from "../data/curriculum.js";
 import { CIVICS_C1 } from "../data/civics-c1.js";
 import { CIVICS_C2 } from "../data/civics-c2.js";
@@ -293,6 +294,8 @@ function renderNotesView(container) {
   container.querySelectorAll("[data-sim-slot]").forEach((slot) => {
     mountSimulator(slot, slot.dataset.simSlot);
   });
+
+  enhanceReader(container);
 
   container.querySelectorAll("[data-sf]").forEach((btn) => {
     btn.addEventListener("click", () => {
